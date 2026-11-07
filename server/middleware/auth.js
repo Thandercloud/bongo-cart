@@ -44,3 +44,5 @@ export const verifyAdmin = (req, res, next) => {
   }
   next();
 };
+
+export const isAdmin = verifyAdmin;
