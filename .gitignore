@@ -1,0 +1,11 @@
+node_modules/
+client/node_modules/
+.env
+.env.local
+.env.*.local
+client/dist/
+.DS_Store
+*.log
+scratch/
+server/public/memos/*.pdf
+!server/public/memos/.gitkeep

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="500" height="500" fill="none">
+  <!-- Outer Dark Background Box (Optional/Transparent) -->
+  <defs>
+    <linearGradient id="badge-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#085c76" />
+      <stop offset="100%" stop-color="#054559" />
+    </linearGradient>
+  </defs>
+
+  <!-- Main Circle Badge -->
+  <circle cx="250" cy="250" r="230" fill="url(#badge-bg)" stroke="#ffffff" stroke-width="12" />
+
+  <!-- Speed Motion Lines (Left of Cart) -->
+  <path d="M 125 170 L 195 170" stroke="#ffffff" stroke-width="16" stroke-linecap="round" />
+  <path d="M 148 210 L 210 210" stroke="#ffffff" stroke-width="16" stroke-linecap="round" />
+  <path d="M 168 250 L 205 250" stroke="#ffffff" stroke-width="16" stroke-linecap="round" />
+
+  <!-- Main Cart + Stylized "B" Structure -->
+  <path d="M 160 130 L 208 130 L 225 240 L 310 240 C 335 240 345 220 330 200 C 345 180 335 150 305 150 L 235 150" 
+        stroke="#ffffff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+  
+  <!-- "B" Inner Loops & Cart Handles -->
+  <path d="M 240 185 L 295 185 C 305 185 312 192 305 200 L 235 200" stroke="#ffffff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Directional Arrow inside Cart -->
+  <path d="M 220 270 L 305 270 L 290 255 M 305 270 L 290 285" stroke="#ffffff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 205 285 L 335 285 C 345 285 345 270 335 255" stroke="#ffffff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Cart Wheels -->
+  <circle cx="230" cy="315" r="14" fill="#ffffff" />
+  <circle cx="295" cy="315" r="14" fill="#ffffff" />
+
+  <!-- BongoCart Typography -->
+  <text x="250" y="390" font-family="'Outfit', 'Inter', system-ui, sans-serif" font-weight="800" font-size="62" fill="#ffffff" text-anchor="middle" letter-spacing="-0.5">BongoCart</text>
+</svg>
