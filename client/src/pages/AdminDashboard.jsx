@@ -299,7 +299,8 @@ export default function AdminDashboard() {
     if (!categoryForm.name.trim()) return;
 
     try {
-      const url = editingCategory ? `/api/admin/categories/${editingCategory._id}` : '/api/admin/categories';
+      const categoryId = editingCategory ? (editingCategory._id || editingCategory.id) : null;
+      const url = editingCategory ? `/api/admin/categories/${categoryId}` : '/api/admin/categories';
       const method = editingCategory ? 'PUT' : 'POST';
 
       const res = await fetch(url, {
@@ -328,7 +329,8 @@ export default function AdminDashboard() {
     if (!window.confirm(`Are you sure you want to delete category "${cat.name}"?`)) return;
 
     try {
-      const res = await fetch(`/api/admin/categories/${cat._id}`, {
+      const catId = cat._id || cat.id;
+      const res = await fetch(`/api/admin/categories/${catId}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}` }
       });
@@ -369,24 +371,32 @@ export default function AdminDashboard() {
   const handleOpenEditProductModal = (p) => {
     setEditingProduct(p);
     const specsFormatted = (p.specifications || []).map(s => `${s.key}: ${s.value}`).join('\n');
+    let imagesStr = '';
+    if (Array.isArray(p.images)) {
+      imagesStr = p.images.join('\n');
+    } else if (p.images) {
+      imagesStr = String(p.images);
+    }
     setProductForm({
-      name: p.name,
+      name: p.name || '',
       nameBn: p.nameBn || '',
-      brand: p.brand,
-      category: p.category,
+      brand: p.brand || '',
+      category: p.category || (categoriesList[0]?.name || ''),
       description: p.description || '',
       descriptionBn: p.descriptionBn || '',
-      price: p.price,
+      price: p.price ?? '',
       discountPrice: p.discountPrice || '',
-      stock: p.stock,
-      sku: p.sku,
-      images: p.images && p.images.length > 0 ? p.images.join('\n') : '',
+      stock: p.stock ?? '',
+      sku: p.sku || '',
+      images: imagesStr,
       specificationsStr: specsFormatted,
-      featured: p.featured,
-      active: p.active
+      featured: Boolean(p.featured),
+      active: p.active !== undefined ? Boolean(p.active) : true
     });
     setShowProductModal(true);
   };
+
+  const handleOpenEditModal = handleOpenEditProductModal;
 
   const handleSaveProduct = async (e) => {
     e.preventDefault();
@@ -421,7 +431,8 @@ export default function AdminDashboard() {
         active: productForm.active
       };
 
-      const url = editingProduct ? `/api/admin/products/${editingProduct._id}` : '/api/admin/products';
+      const productId = editingProduct._id || editingProduct.id;
+      const url = editingProduct ? `/api/admin/products/${productId}` : '/api/admin/products';
       const method = editingProduct ? 'PUT' : 'POST';
 
       const res = await fetch(url, {
@@ -451,7 +462,8 @@ export default function AdminDashboard() {
     if (!window.confirm(`Are you sure you want to delete product "${p.name}"?`)) return;
 
     try {
-      const res = await fetch(`/api/admin/products/${p._id}`, {
+      const productId = p._id || p.id;
+      const res = await fetch(`/api/admin/products/${productId}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}` }
       });
@@ -1310,7 +1322,7 @@ export default function AdminDashboard() {
                     </td>
                     <td>
                       <div style={{ display: 'flex', gap: '0.4rem' }}>
-                        <button onClick={() => handleOpenEditModal(p)} className="btn btn-secondary" style={{ padding: '0.35rem 0.65rem' }}>
+                        <button type="button" onClick={() => handleOpenEditProductModal(p)} className="btn btn-secondary" style={{ padding: '0.35rem 0.65rem' }} title="Edit Product">
                           <Edit size={14} />
                         </button>
                         <button onClick={() => handleDeleteProduct(p)} className="btn btn-danger" style={{ padding: '0.35rem 0.65rem' }}>
