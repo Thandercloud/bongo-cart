@@ -13,7 +13,16 @@ export const translations = {
     contactUs: 'Contact Us',
     search: 'Search tech products, brands, models...',
     login: 'Sign In',
+    signIn: 'Sign In',
+    signInTitle: 'Sign In',
     register: 'Register',
+    registerTitle: 'Create an Account',
+    authenticating: 'Signing In...',
+    creatingAccount: 'Creating Account...',
+    dontHaveAccount: "Don't have an account?",
+    alreadyHaveAccount: 'Already have an account?',
+    registerNow: 'Register Now',
+    welcomeBackMsg: 'Welcome back! Please enter your details.',
     logout: 'Logout',
     profile: 'Profile',
     cart: 'Cart',
@@ -222,7 +231,22 @@ export const translations = {
     cartEmpty: 'Your Cart is Empty',
     cartEmptySub: 'You have not added any products to your cart yet.',
     noOrdersFound: 'No Orders Found',
-    noOrdersSub: 'No orders have been recorded yet.'
+    noOrdersSub: 'No orders have been recorded yet.',
+
+    // Filters & Navigation
+    viewAll: 'View All',
+    status: 'Status',
+    orderStatus: 'Order Status',
+    sort: 'Sort By',
+    minPrice: 'Min Price',
+    maxPrice: 'Max Price',
+    allCategories: 'All Categories',
+    allAvailability: 'All Availability',
+    inStockOnly: 'In Stock Only',
+    newestFirst: 'Newest First',
+    priceLowHigh: 'Price: Low to High',
+    priceHighLow: 'Price: High to Low',
+    resetFilters: 'Reset Filters'
   },
   bn: {
     // Brand & Header
@@ -238,7 +262,16 @@ export const translations = {
     contactUs: 'যোগাযোগ',
     search: 'টেক পণ্য, ব্র্যান্ড বা মডেল খুঁজুন...',
     login: 'সাইন ইন',
+    signIn: 'সাইন ইন',
+    signInTitle: 'সাইন ইন',
     register: 'রেজিস্টার',
+    registerTitle: 'নতুন অ্যাকাউন্ট তৈরি করুন',
+    authenticating: 'সাইন ইন হচ্ছে...',
+    creatingAccount: 'অ্যাকাউন্ট তৈরি হচ্ছে...',
+    dontHaveAccount: 'কোনো অ্যাকাউন্ট নেই?',
+    alreadyHaveAccount: 'ইতিমধ্যে অ্যাকাউন্ট আছে?',
+    registerNow: 'রেজিস্টার করুন',
+    welcomeBackMsg: 'স্বাগতম! আপনার অ্যাকাউন্টে প্রবেশ করতে তথ্য দিন।',
     logout: 'লগআউট',
     profile: 'প্রোফাইল',
     cart: 'কার্ট',
@@ -447,6 +480,21 @@ export const translations = {
     cartEmpty: 'আপনার কার্ট খালি',
     cartEmptySub: 'আপনি এখনো কোন পণ্য কার্টে যোগ করেননি।',
     noOrdersFound: 'কোন অর্ডার পাওয়া যায়নি',
-    noOrdersSub: 'এখনো কোন অর্ডার রেকর্ড করা হয়নি।'
+    noOrdersSub: 'এখনো কোন অর্ডার রেকর্ড করা হয়নি।',
+
+    // Filters & Navigation
+    viewAll: 'সবগুলো দেখুন',
+    status: 'স্ট্যাটাস',
+    orderStatus: 'অর্ডারের অবস্থা',
+    sort: 'বাছাই',
+    minPrice: 'সর্বনিম্ন মূল্য',
+    maxPrice: 'সর্বোচ্চ মূল্য',
+    allCategories: 'সকল ক্যাটাগরি',
+    allAvailability: 'সকল প্রাপ্যতা',
+    inStockOnly: 'শুধু স্টকে আছে',
+    newestFirst: 'নতুনগুলো আগে',
+    priceLowHigh: 'দাম: কম থেকে বেশি',
+    priceHighLow: 'দাম: বেশি থেকে কম',
+    resetFilters: 'ফিল্টার রিসেট'
   }
 };
