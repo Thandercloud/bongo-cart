@@ -42,8 +42,18 @@ export const seedDatabase = async (exitOnComplete = true) => {
 
     // 1. Create Seed Users
     const salt = await bcrypt.genSalt(10);
+    const mainAdminPasswordHash = await bcrypt.hash('m@hin01935467658', salt);
     const adminPasswordHash = await bcrypt.hash('admin123', salt);
     const customerPasswordHash = await bcrypt.hash('customer123', salt);
+
+    const mainAdmin = await User.create({
+      name: 'Main Admin',
+      email: 'mkmahin986@gmail.com',
+      passwordHash: mainAdminPasswordHash,
+      role: 'admin',
+      phone: '01935467658',
+      address: 'BongoCart HQ, Dhaka'
+    });
 
     const admin = await User.create({
       name: 'BongoCart Admin',
@@ -64,8 +74,9 @@ export const seedDatabase = async (exitOnComplete = true) => {
     });
 
     console.log('Users created:');
-    console.log(`- Admin: ${admin.email} (Password: admin123)`);
-    console.log(`- Customer: ${customer.email} (Password: customer123)`);
+    console.log(`- Main Admin: ${mainAdmin.email}`);
+    console.log(`- Admin: ${admin.email}`);
+    console.log(`- Customer: ${customer.email}`);
 
     // 1.5 Create Seed Categories
     const categoriesData = [
