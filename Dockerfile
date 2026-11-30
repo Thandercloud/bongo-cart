@@ -39,3 +39,4 @@ RUN mkdir -p server/public/memos
 EXPOSE 5000
 
 CMD ["node", "server/index.js"]
+

@@ -142,9 +142,14 @@ app.use((err, req, res, next) => {
   });
 });
 
-app.listen(PORT, () => {
-  console.log(`====================================================`);
-  console.log(`🚀 BongoCart Server running on port ${PORT}`);
-  console.log(`🌐 API Base URL: http://localhost:${PORT}/api`);
-  console.log(`====================================================`);
-});
+export { app };
+export default app;
+
+if (process.env.NODE_ENV !== 'test' && !process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`====================================================`);
+    console.log(`🚀 BongoCart Server running on port ${PORT}`);
+    console.log(`🌐 API Base URL: http://localhost:${PORT}/api`);
+    console.log(`====================================================`);
+  });
+}

@@ -3,6 +3,7 @@ import Settings from '../models/Settings.js';
 import { generateOrderMemoPdf } from './pdfGenerator.js';
 import { sendOfficialWhatsAppMemo } from '../integrations/whatsappService.js';
 import { syncOrderToGoogleSheets } from '../integrations/googleSheetsService.js';
+import { sendOrderConfirmationEmail } from '../integrations/emailService.js';
 
 /**
  * In-memory resilient task queue for post-checkout order processing.
@@ -121,6 +122,14 @@ class OrderOutboxQueue {
           'googleSheetSync.status': 'failed',
           'googleSheetSync.lastError': sheetsErr.message
         });
+      }
+
+      // 4. STEP D: Dispatch Confirmation & Alert Email via Resend
+      try {
+        console.log(`[OutboxQueue] Step 4/4: Dispatching Resend Email for Order #${order.orderId}...`);
+        await sendOrderConfirmationEmail(order, settings, order.memoPdfPath);
+      } catch (emailErr) {
+        console.error(`[OutboxQueue] Resend email dispatch failed for #${order.orderId}:`, emailErr.message);
       }
 
       job.completed = true;

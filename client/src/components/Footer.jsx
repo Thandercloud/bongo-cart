@@ -115,6 +115,28 @@ export default function Footer() {
             <div style={{ marginTop: '0.5rem', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
               Open: Sat – Thu (9:00 AM – 10:00 PM)
             </div>
+            <button
+              data-tally-open="EqW2kr"
+              data-tally-emoji-text="💬"
+              data-tally-emoji-animation="wave"
+              style={{
+                marginTop: '0.6rem',
+                background: 'var(--primary)',
+                color: '#ffffff',
+                border: 'none',
+                padding: '0.45rem 0.85rem',
+                borderRadius: '6px',
+                fontSize: '0.82rem',
+                fontWeight: 700,
+                cursor: 'pointer',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.4rem',
+                width: 'fit-content'
+              }}
+            >
+              💬 Inquiries & Feedback Form
+            </button>
           </div>
         </div>
 

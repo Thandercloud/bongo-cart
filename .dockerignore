@@ -8,3 +8,4 @@ client/dist
 *.log
 scratch
 server/public/memos/*.pdf
+
