@@ -323,6 +323,19 @@ export default function Navbar() {
               </button>
             </div>
 
+            {/* Mobile Drawer Search Form */}
+            <form onSubmit={handleSearchSubmit} style={{ position: 'relative', width: '100%' }}>
+              <Search className="search-icon" size={16} style={{ position: 'absolute', left: '0.75rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-secondary)' }} />
+              <input
+                type="text"
+                className="search-input"
+                style={{ width: '100%', padding: '0.55rem 0.75rem 0.55rem 2.2rem', fontSize: '0.86rem', boxSizing: 'border-box' }}
+                placeholder={t('search')}
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+              />
+            </form>
+
             <nav style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
               <Link to="/" className="nav-menu-link" style={{ fontSize: '0.98rem', padding: '0.4rem 0' }}>
                 {t('home')}

@@ -21,6 +21,7 @@ export default function ProductsPage() {
   const [dbCategories, setDbCategories] = useState([]);
   const [localMin, setLocalMin] = useState(minPrice);
   const [localMax, setLocalMax] = useState(maxPrice);
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   useEffect(() => {
     fetch('/api/categories')
@@ -146,13 +147,24 @@ export default function ProductsPage() {
               <span>{t('resetFilters')}</span>
             </button>
           )}
+
+          {/* Mobile Filter Toggle Button */}
+          <button
+            type="button"
+            onClick={() => setMobileFiltersOpen(!mobileFiltersOpen)}
+            className="btn btn-secondary mobile-filter-bar"
+            style={{ padding: '0.4rem 0.75rem', fontSize: '0.82rem', alignItems: 'center', gap: '0.35rem' }}
+          >
+            <SlidersHorizontal size={14} color="var(--primary)" />
+            <span>{mobileFiltersOpen ? (lang === 'bn' ? 'ফিল্টার লুকান' : 'Hide Filters') : (lang === 'bn' ? 'ফিল্টার' : 'Filters')}</span>
+          </button>
         </div>
       </div>
 
       {/* Main Layout: Filters Sidebar + Products Grid */}
-      <div style={{ display: 'grid', gridTemplateColumns: '260px 1fr', gap: '2rem', alignItems: 'start' }}>
-        {/* Clean Sidebar */}
-        <aside style={{ backgroundColor: 'var(--bg-card)', padding: '1.25rem', borderRadius: 'var(--radius)', border: '1px solid var(--border-color)', boxShadow: 'var(--shadow-sm)' }}>
+      <div className="products-layout">
+        {/* Responsive Sidebar */}
+        <aside className={`products-sidebar ${mobileFiltersOpen ? 'open' : ''}`}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '1.25rem', paddingBottom: '0.75rem', borderBottom: '1px solid var(--border-color)' }}>
             <SlidersHorizontal size={16} color="var(--primary)" />
             <span style={{ fontSize: '0.88rem', fontWeight: 700, color: 'var(--text-heading)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>

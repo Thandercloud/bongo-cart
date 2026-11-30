@@ -422,7 +422,7 @@ export default function CheckoutPage() {
         </div>
       )}
 
-      <form onSubmit={handlePlaceOrder} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '2rem' }}>
+      <form onSubmit={handlePlaceOrder} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '2rem' }}>
         
         {/* Left Column: Customer & Delivery Details */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>

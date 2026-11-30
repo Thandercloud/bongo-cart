@@ -104,17 +104,17 @@ export default function ProductDetailPage() {
   };
 
   return (
-    <div className="container" style={{ padding: '2.5rem 1.5rem' }}>
+    <div className="container" style={{ padding: 'clamp(1.5rem, 3vw, 2.5rem) clamp(0.75rem, 2vw, 1.5rem)' }}>
       <Link to="/products" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: 'var(--text-muted)', fontWeight: 600, marginBottom: '2rem' }}>
         <ArrowLeft size={16} /> {t('exploreAll')}
       </Link>
 
       <div style={{
         display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
-        gap: '3rem',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
+        gap: 'clamp(1.5rem, 3vw, 3rem)',
         background: 'var(--bg-card)',
-        padding: '2.5rem',
+        padding: 'clamp(1.25rem, 3vw, 2.5rem)',
         borderRadius: '16px',
         border: '1px solid var(--border-color)',
         marginBottom: '4rem',
@@ -124,7 +124,7 @@ export default function ProductDetailPage() {
         <div>
           <div style={{
             width: '100%',
-            height: '380px',
+            height: 'clamp(240px, 40vw, 380px)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',

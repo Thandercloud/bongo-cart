@@ -105,15 +105,15 @@ export default function HomePage() {
         style={{
           backgroundColor: 'var(--bg-secondary)',
           borderBottom: '1px solid var(--border-color)',
-          padding: '3.5rem 0'
+          padding: 'clamp(2rem, 5vw, 3.5rem) 0'
         }}
       >
         <div
           className="container"
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-            gap: '3rem',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
+            gap: 'clamp(1.5rem, 4vw, 3rem)',
             alignItems: 'center'
           }}
         >
@@ -246,8 +246,8 @@ export default function HomePage() {
       </section>
 
       {/* 3. POPULAR CATEGORIES */}
-      <section id="categories-section" className="container" style={{ margin: '3.5rem auto' }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem' }}>
+      <section id="categories-section" className="container" style={{ margin: 'clamp(2rem, 4vw, 3.5rem) auto' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '0.75rem' }}>
           <div>
             <h2 style={{ fontSize: '1.5rem', fontWeight: 700, color: 'var(--text-heading)' }}>
               {t('categories')}
@@ -262,7 +262,7 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(140px, 1fr))', gap: '1rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(130px, 1fr))', gap: '0.85rem' }}>
           {categories.map((catObj) => {
             const catName = typeof catObj === 'string' ? catObj : catObj.name;
             const catDisplayName = (lang === 'bn' && catObj.nameBn) ? catObj.nameBn : catName;
@@ -297,8 +297,8 @@ export default function HomePage() {
       </section>
 
       {/* 4. FEATURED PRODUCTS */}
-      <section className="container" style={{ margin: '3.5rem auto' }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem' }}>
+      <section className="container" style={{ margin: 'clamp(2rem, 4vw, 3.5rem) auto' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '0.75rem' }}>
           <div>
             <h2 style={{ fontSize: '1.5rem', fontWeight: 700, color: 'var(--text-heading)' }}>
               {t('featuredTitle')}
@@ -328,8 +328,8 @@ export default function HomePage() {
 
       {/* 5. NEW ARRIVALS */}
       {newArrivals.length > 0 && (
-        <section className="container" style={{ margin: '3.5rem auto' }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem' }}>
+        <section className="container" style={{ margin: 'clamp(2rem, 4vw, 3.5rem) auto' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '0.75rem' }}>
             <div>
               <h2 style={{ fontSize: '1.5rem', fontWeight: 700, color: 'var(--text-heading)' }}>
                 {t('newArrivals')}
@@ -354,8 +354,8 @@ export default function HomePage() {
 
       {/* 6. BEST SELLERS */}
       {bestSellers.length > 0 && (
-        <section className="container" style={{ margin: '3.5rem auto' }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem' }}>
+        <section className="container" style={{ margin: 'clamp(2rem, 4vw, 3.5rem) auto' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '0.75rem' }}>
             <div>
               <h2 style={{ fontSize: '1.5rem', fontWeight: 700, color: 'var(--text-heading)' }}>
                 {lang === 'bn' ? 'সেরা বিক্রীত পণ্য' : 'Best Sellers'}
@@ -379,17 +379,17 @@ export default function HomePage() {
       )}
 
       {/* 7. SMALL PROMOTIONAL SECTION */}
-      <section className="container" style={{ margin: '3.5rem auto' }}>
+      <section className="container" style={{ margin: 'clamp(2rem, 4vw, 3.5rem) auto' }}>
         <div
           style={{
             backgroundColor: 'var(--bg-card)',
             border: '1px solid var(--border-color)',
             borderRadius: 'var(--radius)',
-            padding: '2.5rem 2rem',
+            padding: 'clamp(1.5rem, 3vw, 2.5rem) clamp(1.25rem, 2.5vw, 2rem)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            gap: '2rem',
+            gap: '1.5rem',
             flexWrap: 'wrap',
             boxShadow: 'var(--shadow-sm)'
           }}
@@ -442,7 +442,7 @@ export default function HomePage() {
       </section>
 
       {/* 8. CUSTOMER REVIEWS */}
-      <section className="container" style={{ margin: '3.5rem auto 4.5rem auto' }}>
+      <section className="container" style={{ margin: 'clamp(2rem, 4vw, 3.5rem) auto clamp(2.5rem, 5vw, 4.5rem) auto' }}>
         <div style={{ textAlign: 'center', maxWidth: '580px', margin: '0 auto 2rem auto' }}>
           <h2 style={{ fontSize: '1.5rem', fontWeight: 700, color: 'var(--text-heading)', marginBottom: '0.35rem' }}>
             {t('customerReviews')}
@@ -452,7 +452,7 @@ export default function HomePage() {
           </p>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.25rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '1.25rem' }}>
           {customerReviewsList.map((rev, idx) => (
             <div
               key={idx}

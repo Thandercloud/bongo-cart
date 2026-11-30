@@ -105,6 +105,16 @@
   padding: 0;
 }
 
+html, body {
+  overflow-x: hidden;
+  width: 100%;
+}
+
+img, svg, video {
+  max-width: 100%;
+  height: auto;
+}
+
 body {
   font-family: 'Inter', 'Noto Sans Bengali', -apple-system, BlinkMacSystemFont, sans-serif;
   background-color: var(--bg-primary);
@@ -136,6 +146,37 @@ button, input, select, textarea {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 1.25rem;
+}
+
+.mobile-menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-main);
+  padding: 0.35rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+}
+
+.products-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.mobile-filter-bar {
+  display: none;
+}
+
+.products-sidebar {
+  background-color: var(--bg-card);
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
 }
 
 /* ==============================================================
@@ -438,6 +479,7 @@ button, input, select, textarea {
   display: flex;
   align-items: baseline;
   gap: 0.5rem;
+  flex-wrap: wrap;
   margin-bottom: 0.85rem;
 }
 
@@ -682,33 +724,145 @@ button, input, select, textarea {
 /* ==============================================================
    8. RESPONSIVE BREAKPOINTS (PART 9)
    ============================================================== */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
 @media (max-width: 900px) {
-  #mobile-hamburger-btn {
-    display: block !important;
+  .mobile-menu-toggle, #mobile-hamburger-btn {
+    display: inline-flex !important;
   }
-  .nav-links-menu {
+  .nav-links-menu, .hide-mobile {
     display: none !important;
   }
   .nav-container {
-    height: 60px;
+    height: 62px;
+    gap: 0.75rem;
   }
   .search-bar {
-    max-width: 220px;
+    max-width: 240px;
+  }
+  .products-layout {
+    grid-template-columns: 1fr !important;
+    gap: 1.25rem !important;
+  }
+  .mobile-filter-bar {
+    display: flex !important;
+  }
+  .products-sidebar {
+    display: none;
+    margin-bottom: 1rem;
+  }
+  .products-sidebar.open {
+    display: block !important;
+    animation: fadeIn 0.2s ease-in-out;
   }
   .product-grid {
     grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
     gap: 1rem;
+    margin: 1rem 0;
   }
   .product-card-img-wrap {
-    height: 150px;
+    height: 160px;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 1rem;
+  }
+  .product-grid {
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+    gap: 0.85rem;
+  }
+  .product-card-img-wrap {
+    height: 145px;
+    padding: 0.65rem;
+  }
+  .product-card-body {
+    padding: 0.75rem 0.85rem;
+  }
+  .product-title {
+    font-size: 0.86rem;
+    height: 2.4em;
+    margin-bottom: 0.35rem;
   }
 }
 
 @media (max-width: 576px) {
+  .container {
+    padding: 0 0.85rem;
+  }
   .search-bar {
     display: none;
   }
   .nav-container {
-    padding: 0 1rem;
+    padding: 0 0.85rem;
+    height: 58px;
   }
+  .nav-actions {
+    gap: 0.45rem;
+  }
+  .nav-logo-img {
+    height: 32px;
+    width: 32px;
+  }
+  .nav-brand-title {
+    font-size: 1.15rem;
+  }
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 0.75rem;
+  }
+  .product-card-img-wrap {
+    height: 135px;
+    padding: 0.5rem;
+  }
+  .price-current {
+    font-size: 0.95rem;
+  }
+  .price-original {
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 375px) {
+  .container {
+    padding: 0 0.65rem;
+  }
+  .nav-brand-title {
+    font-size: 1.05rem;
+  }
+  .nav-logo-img {
+    height: 28px;
+    width: 28px;
+  }
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.5rem;
+  }
+  .product-card-img-wrap {
+    height: 120px;
+    padding: 0.4rem;
+  }
+  .product-card-body {
+    padding: 0.6rem 0.65rem;
+  }
+  .product-brand {
+    font-size: 0.68rem;
+  }
+  .product-title {
+    font-size: 0.8rem;
+    height: 2.3em;
+  }
+  .price-current {
+    font-size: 0.88rem;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
 }
